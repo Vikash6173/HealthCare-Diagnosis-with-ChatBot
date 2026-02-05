@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NovaCare - Family Wellness Center</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #d9d9d9;
+            --secondary: #84fab0;
+            --accent: #fbc2eb;
+            --dark: #4a5568;
+            --light: #f8fafc;
+            --text: #4a5568;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --gradient-primary: linear-gradient(135deg, #1ba3ec 0%, #6ec2bb 100%);
+            --gradient-secondary: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            --gradient-accent: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text);
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+
+
+        header {
+            background: var(--gradient-primary);
+            padding: 1.5rem 0;
+            color: rgb(11, 4, 4);
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(79, 70, 229, 0.3);
+            transition: all 0.3s ease;
+        }
+
+
+
+        header.scrolled {
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.2);
+        }
+
+        header h1 {
+            font-size: 2.25rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(78, 75, 75, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled h1 {
+            font-size: 1.75rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+            position: relative;
+            /* Added for logout positioning */
+        }
+
+        nav a:last-child {
+            margin-left: 2rem;
+            position: relative;
+        }
+
+        nav a:last-child::before {
+            content: "|";
+            position: absolute;
+            left: -1rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        nav a {
+            color: rgb(250, 243, 243);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        nav a:active {
+            transform: translateY(0);
+        }
+
+        .banner {
+            height: 80vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+            background: url('https://images.unsplash.com/photo-1579684453423-f84349ef60b0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+        }
+
+        .banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 254, 254, 0.674);
+            /* Semi-transparent purple overlay */
+            z-index: 1;
+        }
+
+        .banner h1 {
+            font-size: 3.5rem;
+            background: transparent;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            background: rgb(255, 255, 255);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            scroll-margin-top: 100px;
+        }
+
+        h2.section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h2.section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 2px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgb(233, 237, 237);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card img {
+            width: 80px;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--text);
+        }
+
+        /* Service Details Sections */
+        .service-details {
+            display: none;
+            padding: 2rem;
+            background: rgb(233, 237, 237);
+            border-radius: 12px;
+            margin-top: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .service-details.active {
+            display: block;
+        }
+
+        .service-details h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .service-details p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .service-details img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        /* Appointment Section */
+        .appointment {
+            background: rgb(240, 240, 240);
+            padding: 4rem 2rem;
+            margin: 2rem auto;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .appointment-container {
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .appointment-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: rgb(233, 237, 237);
+            padding: 4rem 2rem;
+            margin: 2rem auto;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            background: #f4f6f8;
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item i {
+            color: var(--primary);
+            margin-right: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        /* Form Styles */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            font-size: 1rem;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+            background: white;
+        }
+
+        .error {
+            color: var(--error);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        button,
+        .cta-button {
+            padding: 1rem 2rem;
+            background: var(--gradient-primary);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        button::before,
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-secondary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        button:hover::before,
+        .cta-button:hover::before {
+            opacity: 1;
+        }
+
+        button:hover,
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+        }
+
+        button:active,
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-accent);
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: rgb(253, 252, 252);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .banner h1 {
+                font-size: 2.5rem;
+            }
+
+            h2.section-title {
+                font-size: 2rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .service-grid,
+            .appointment-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .appointment-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner h1 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+                margin: 1rem auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        if (localStorage.getItem("isLoggedIn") !== "true") {
+            alert("Please log in first!");
+            window.location.href = "entry.html";
+        }
+    </script>
+
+
+    <header id="main-header">
+        <h1 style="color: #000000;">
+            <img src="https://w1.pngwing.com/pngs/48/266/png-transparent-computer-icon-physician-health-care-medicine-icon-design-pictogram-black-black-and-white.png"
+                alt="Logo" style="width: 36px; vertical-align: middle; margin-right: 10px;">
+            NovaCare Wellness Center
+        </h1>
+        <nav>
+            <span style="margin-left: 15rem;"></span>
+            <a href="#services" style="color: #000000;">Services</a>
+            <span style="margin-left: 2rem;"></span>
+            <a href="#features" style="color: #000000;">Features</a>
+            <span style="margin-left: 2rem;"></span>
+            <a href="#preventive" style="color: #000000;">Preventive</a>
+            <span style="margin-left: 2rem;"></span>
+            <a href="#appointment" style="color: #000000;">Appointment</a>
+            <span style="margin-left: 2rem;"></span>
+            <a href="#contact" style="color: #000000;">Contact</a>
+            <span style="margin-left: 15rem;"></span>
+            <a href="#" style="color: #000000;" onclick="logout()" style="float:right;">Logout</a>
+        </nav>
+
+    </header>
+    <div class="banner">
+        <div>
+            <h1 style="color: #000000;">Empowering Your Family's Health Journey</h1>
+        </div>
+
+    </div>
+
+    <br>
+
+    <section id="services">
+        <h2 style="color: #000000;" class="section-title">Our Services</h2>
+        <div class="features">
+            <div class="feature-card" onclick="showService('consultation')">
+                <img src="https://cdn-icons-png.flaticon.com/512/2991/2991102.png" alt="Consultation">
+                <h3 style="color: #000000;">24/7 Consultation</h3>
+                <p>Connect with our healthcare experts anytime, anywhere.</p>
+            </div>
+            <div class="feature-card" onclick="showService('diagnostics')">
+                <img src="https://cdn-icons-png.flaticon.com/512/2965/2965567.png" alt="Diagnostics">
+                <h3 style="color: #000000;">Lab & Diagnostics</h3>
+                <p>Comprehensive testing with quick turnaround and accuracy.</p>
+            </div>
+            <div class="feature-card" onclick="showService('pediatrics')">
+                <img src="https://cdn-icons-png.flaticon.com/512/4011/4011524.png" alt="Pediatrics">
+                <h3 style="color: #000000;">Child & Women Care</h3>
+                <p>Specialized departments for all age groups and genders.</p>
+            </div>
+        </div>
+
+        <!-- Service Details Sections -->
+        <div id="consultation-details" class="service-details">
+            <div class="service-grid">
+                <div>
+                    <h3 style="color: #000000;">24/7 Consultation Services</h3>
+                    <p>Our round-the-clock consultation services ensure you have access to medical professionals
+                        whenever you need them. Whether it's late at night or early in the morning, our team of
+                        experienced doctors is available to address your health concerns.</p>
+                    <p>We offer video consultations, phone calls, and in-person visits to accommodate your preferences.
+                        Our specialists cover all major medical fields including general practice, pediatrics, and
+                        women's health.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                    alt="Doctor consultation">
+            </div>
+        </div>
+
+        <div id="diagnostics-details" class="service-details">
+            <div class="service-grid">
+                <img src="https://images.unsplash.com/photo-1579684453423-f84349ef60b0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                    alt="Lab diagnostics">
+                <div>
+                    <h3 style="color: #000000;">Advanced Lab & Diagnostics</h3>
+                    <p>Our state-of-the-art diagnostic center provides accurate and timely test results with the most
+                        advanced equipment available. We perform a wide range of tests including blood work, imaging,
+                        and specialized diagnostics.</p>
+                    <p>With same-day results for many tests and a comfortable environment, we make the diagnostic
+                        process as convenient and stress-free as possible for our patients.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="pediatrics-details" class="service-details">
+            <div class="service-grid">
+                <div>
+                    <h3 style="color: #000000;">Specialized Child & Women Care</h3>
+                    <p>Our pediatric and women's health departments are staffed with specialists who understand the
+                        unique healthcare needs of children and women at all stages of life. From routine checkups to
+                        specialized care, we provide comprehensive services.</p>
+                    <p>Our women's health services include prenatal care, gynecological services, and menopause
+                        management, while our pediatric department focuses on growth, development, and childhood
+                        wellness.</p>
+                </div>
+                <img src="https://media.istockphoto.com/id/1369620254/photo/shot-of-a-doctor-using-a-cotton-ball-on-a-little-girls-arm-while-administering-an-injection.jpg?s=612x612&w=0&k=20&c=1k44-DJxeSdtKIltzVk2tSPs19dW1EO_oeDjvlDsI3g="
+                    alt="Child and women care">
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <h2 style="color: #000000;" class="section-title">Why Choose Us?</h2>
+        <div class="features">
+            <div class="feature-card" onclick="showService('facilities')">
+                <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Modern Facilities">
+                <h3 style="color: #000000;">Modern Facilities</h3>
+                <p>State-of-the-art equipment and technology-driven care.</p>
+            </div>
+            <div class="feature-card" onclick="showService('team')">
+                <img src="https://cdn-icons-png.flaticon.com/512/2950/2950731.png" alt="Experienced Team">
+                <h3 style="color: #000000;">Expert Team</h3>
+                <p>Highly skilled professionals across every medical discipline.</p>
+            </div>
+            <div class="feature-card" onclick="showService('pricing')">
+                <img src="https://cdn-icons-png.flaticon.com/512/2983/2983783.png" alt="Affordable">
+                <h3 style="color: #000000;">Affordable Pricing</h3>
+                <p>Quality care that's accessible and transparent in cost.</p>
+            </div>
+        </div>
+
+        <!-- Why Choose Us Details -->
+        <div id="facilities-details" class="service-details">
+            <div class="service-grid">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                    alt="Modern facilities">
+                <div>
+                    <h3 style="color: #000000;">Modern Healthcare Facilities</h3>
+                    <p>Our center is equipped with the latest medical technology to provide you with the best possible
+                        care. From advanced imaging equipment to modern treatment rooms, we've invested in creating a
+                        healthcare environment that meets international standards.</p>
+                    <p>We continuously update our equipment and facilities to ensure we're providing cutting-edge care
+                        to our patients. Our sterile environments and modern equipment help ensure accurate diagnoses
+                        and effective treatments.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="team-details" class="service-details">
+            <div class="service-grid">
+                <div>
+                    <h3 style="color: #000000;">Our Expert Medical Team</h3>
+                    <p>At NovaCare, we pride ourselves on having some of the most qualified and experienced medical
+                        professionals in the region. Our doctors, nurses, and support staff undergo rigorous training
+                        and continuous education to maintain the highest standards of care.</p>
+                    <p>With specialists across all major medical fields and a team approach to patient care, we ensure
+                        comprehensive treatment plans tailored to each patient's unique needs.</p>
+                </div>
+                <img src="https://media.istockphoto.com/id/512278456/photo/group-of-doctors-at-the-hospital.jpg?s=612x612&w=0&k=20&c=EPPHeKuq0YabUC-QCWlAOhTfIZAAPtrwQ96V_Wp0oKY="
+                    alt="Medical team">
+            </div>
+        </div>
+
+        <div id="pricing-details" class="service-details">
+            <div class="service-grid">
+                <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                    alt="Affordable pricing">
+                <div>
+                    <h3 style="color: #000000;">Transparent & Affordable Pricing</h3>
+                    <p>We believe quality healthcare should be accessible to everyone. That's why we've developed a
+                        transparent pricing structure with no hidden fees. Our team will work with you to find payment
+                        options that fit your budget.</p>
+                    <p>We accept most major insurance plans and offer flexible payment options for those without
+                        coverage. Our financial counselors are available to help you understand your options and
+                        maximize your benefits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="preventive">
+        <h2 style="color: #000000;" class="section-title">Preventive Care Services</h2>
+        <div class="features">
+            <div class="feature-card" onclick="showService('vaccinations')">
+                <img src="https://cdn-icons-png.flaticon.com/512/2972/2972705.png" alt="Vaccinations">
+                <h3 style="color: #000000;">Vaccinations</h3>
+                <p>Stay protected with routine immunizations for all age groups.</p>
+            </div>
+            <div class="feature-card" onclick="showService('checkups')">
+                <img src="https://cdn-icons-png.flaticon.com/512/2920/2920068.png" alt="Checkups">
+                <h3 style="color: #000000;">Regular Checkups</h3>
+                <p>Early detection and monitoring to prevent major health issues.</p>
+            </div>
+            <div class="feature-card" onclick="showService('education')">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Health Education">
+                <h3 style="color: #000000;">Health Education</h3>
+                <p>Guidance on lifestyle, nutrition, and habits to boost long-term wellness.</p>
+            </div>
+        </div>
+
+        <!-- Preventive Care Details -->
+        <div id="vaccinations-details" class="service-details">
+            <div class="service-grid">
+                <div>
+                    <h3 style="color: #000000;">Comprehensive Vaccination Program</h3>
+                    <p>Our vaccination services protect patients of all ages from preventable diseases. We follow the
+                        latest immunization schedules recommended by health authorities and offer all standard vaccines
+                        as well as travel vaccinations.</p>
+                    <p>Our vaccination program includes childhood immunizations, annual flu shots, and specialized
+                        vaccines for travelers. We maintain detailed records of all vaccinations to help you keep track
+                        of your immunization history.</p>
+                </div>
+                <img src="https://www.eehealth.org/-/media/images/modules/blog/posts/2015/12/hdmomvaccine.jpg"
+                    alt="Vaccinations">
+            </div>
+        </div>
+
+        <div id="checkups-details" class="service-details">
+            <div class="service-grid">
+                <img src="https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                    alt="Regular checkups">
+                <div>
+                    <h3 style="color: #000000;">Preventive Health Checkups</h3>
+                    <p>Regular health checkups are the cornerstone of preventive medicine. Our comprehensive checkup
+                        packages are designed to detect potential health issues before they become serious problems.</p>
+                    <p>We offer age-appropriate screening packages that include physical examinations, blood tests, and
+                        other diagnostic procedures. Our doctors will review your results and provide personalized
+                        recommendations for maintaining optimal health.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="education-details" class="service-details">
+            <div class="service-grid">
+                <div>
+                    <h3 style="color: #000000;">Health Education & Wellness Programs</h3>
+                    <p>Knowledge is power when it comes to your health. Our education programs teach patients how to
+                        make informed decisions about their health and lifestyle. We offer workshops, one-on-one
+                        counseling, and educational materials on various health topics.</p>
+                    <p>From nutrition counseling to stress management techniques, our health education programs provide
+                        practical tools for maintaining wellness and preventing disease.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                    alt="Health education">
+            </div>
+        </div>
+    </section>
+
+
+    <section class="appointment" id="appointment">
+        <h2 style="color: #000000;" class="section-title">Book a Doctor's Appointment</h2>
+        <div class="appointment-container">
+            <div class="appointment-image">
+                <img src="https://media.istockphoto.com/id/1319031310/photo/doctor-writing-a-medical-prescription.jpg?s=612x612&w=0&k=20&c=DWZGM8lBb5Bun7cbxhKT1ruVxRC_itvFzA9jxgoA0N8="
+                    alt="Doctor appointment">
+
+            </div>
+            <form id="appointmentForm">
+                <div class="form-group">
+                    <input type="text" name="fullName" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email Address" required>
+                    <div class="error"></div>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="phone" placeholder="Phone Number" required>
+                    <div class="error"></div>
+                </div>
+                <div class="form-group">
+                    <select name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="general">General Medicine</option>
+                        <option value="cardiology">Cardiology</option>
+                        <option value="pediatrics">Pediatrics</option>
+                        <option value="gynecology">Gynecology</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" rows="4" placeholder="Sympto  ms or Notes"></textarea>
+                </div>
+
+                <button type="submit">Confirm Appointment</button>
+            </form>
+        </div>
+
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 style="color: #000000;" class="section-title">Contact Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3 style="color: #000000;">Our Information</h3>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>Novacare Wellness Center, Health City, HC 12345</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <p>(914) 321-0987</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>info@novacarewellness.com</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <p>Monday - Friday: 8:00 AM - 8:00 PM<br>
+                        Saturday: 9:00 AM - 5:00 PM<br>
+                        Sunday: 10:00 AM - 4:00 PM</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        <div class="error"></div>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required>
+                        <div class="error"></div>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" rows="4" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button">Send Message</button>
+                    <div id="formStatus" class="form-status"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <p>&copy; 2025 NovaCare Wellness Center. All rights reserved.</p>
+        <p><a href="#" style="color: var(--accent);">Privacy Policy</a> | <a href="#"
+                style="color: var(--accent);">Terms of Service</a></p>
+    </footer>
+
+
+    <script>
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        window.addEventListener('scroll', function () {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        function showService(serviceId) {
+            // Hide all service details first
+            document.querySelectorAll('.service-details').forEach(detail => {
+                detail.classList.remove('active');
+            });
+
+            // Show the selected service
+            const detailElement = document.getElementById(serviceId + '-details');
+            if (detailElement) {
+                detailElement.classList.add('active');
+
+                // Scroll to the details section
+                setTimeout(() => {
+                    detailElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+
+        // Utility: display error next to input
+        function showError(input, message) {
+            const errorDiv = input.nextElementSibling;
+            if (errorDiv && errorDiv.classList.contains("error")) {
+                errorDiv.textContent = message;
+            }
+        }
+
+        function clearErrors(form) {
+            form.querySelectorAll(".error").forEach(e => e.textContent = "");
+            document.getElementById('formStatus').textContent = "";
+        }
+
+        // Appointment form validation and submission
+        document.getElementById("appointmentForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            clearErrors(form);
+
+            const fullName = form.fullName.value.trim();
+            const email = form.email.value.trim();
+            const phone = form.phone.value.trim();
+            const department = form.department.value;
+            const date = form.date.value;
+            const message = form.message.value.trim();
+
+            let valid = true;
+            const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+            const phoneRegex = /^[6-9]\d{9}$/;
+
+            if (email !== email.toLowerCase()) {
+                showError(form.email, "Email must be in lowercase.");
+                valid = false;
+            } else if (!emailRegex.test(email)) {
+                showError(form.email, "Enter a valid email (e.g., example@gmail.com).");
+                valid = false;
+            }
+
+            if (!phoneRegex.test(phone)) {
+                showError(form.phone, "Phone must be 10 digits and start with 6/7/8/9.");
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            const response = await fetch("/api/appointments", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ fullName, email: email.toLowerCase(), phone, department, date, message }),
+            });
+
+            const result = await response.json();
+            if (result.success) {
+                alert(result.message);
+                form.reset();
+            } else {
+                alert("❌ Failed to book appointment.");
+            }
+        });
+
+        // Contact form validation and submission
+        document.getElementById('contactForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const form = e.target;
+            clearErrors(form);
+
+            const name = form.name.value.trim();
+            const email = form.email.value.trim();
+            const phone = form.phone.value.trim();
+            const message = form.message.value.trim();
+            const status = document.getElementById('formStatus');
+
+            let valid = true;
+            const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+            const phoneRegex = /^[6-9]\d{9}$/;
+
+            if (email !== email.toLowerCase()) {
+                showError(form.email, "Email must be in lowercase.");
+                valid = false;
+            } else if (!emailRegex.test(email)) {
+                showError(form.email, "Enter a valid email.");
+                valid = false;
+            }
+
+            if (!phoneRegex.test(phone)) {
+                showError(form.phone, "Phone must be 10 digits and start with 6/7/8/9.");
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            try {
+                const res = await fetch('https://formspree.io/f/mnnzbpwr', {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: new FormData(form)
+                });
+
+                if (res.ok) {
+                    status.textContent = 'Message sent successfully!';
+                    status.style.color = 'green';
+                    form.reset();
+                } else {
+                    const json = await res.json();
+                    status.textContent = json.errors ? json.errors.map(err => err.message).join(', ') : 'Submission failed.';
+                    status.style.color = 'red';
+                }
+            } catch (err) {
+                status.textContent = 'Network error: ' + err.message;
+                status.style.color = 'red';
+            }
+        });
+    </script>
+
+
+
+    <script>
+        function logout() {
+            localStorage.removeItem("isLoggedIn");
+            window.location.href = "entry.html";
+        }
+    </script>
+
+    <!-- Healthcare Chatbot Widget -->
+    <div id="chatbot-container" class="chatbot-container">
+        <div id="chatbot-header" class="chatbot-header">
+            <span>NovaCare Health Assistant</span>
+            <button id="chatbot-close" class="chatbot-close">&times;</button>
+        </div>
+        <div id="chatbot-messages" class="chatbot-messages"></div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbot-input-field" placeholder="Type your health concern..." autocomplete="off">
+            <button id="chatbot-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button id="chatbot-toggle" class="chatbot-toggle">
+        <i class="fas fa-comment-medical"></i>
+    </button>
+
+    <style>
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: translateY(30px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 1px solid #e2e8f0;
+        }
+
+        .chatbot-container.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .chatbot-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0 5px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chatbot-message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            line-height: 1.4;
+            font-size: 0.9rem;
+        }
+
+        .bot-message {
+            background: white;
+            border: 1px solid #e2e8f0;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .user-message {
+            background: var(--gradient-primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #e2e8f0;
+            background: white;
+        }
+
+        #chatbot-input-field {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 50px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        #chatbot-input-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+        }
+
+        #chatbot-send {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #chatbot-send:hover {
+            transform: scale(1.05);
+        }
+
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(79, 70, 229, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-suggestion {
+            display: inline-block;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 8px 15px;
+            margin: 5px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .chatbot-suggestion:hover {
+            background: #f1f5f9;
+        }
+
+        .chatbot-disclaimer {
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .chatbot-container {
+                width: 90%;
+                right: 5%;
+                height: 70vh;
+            }
+        }
+    </style>
+
+    <script>
+        // Enhanced Healthcare Chatbot
+        document.addEventListener('DOMContentLoaded', function () {
+            const chatbotContainer = document.getElementById('chatbot-container');
+            const chatbotToggle = document.getElementById('chatbot-toggle');
+            const chatbotClose = document.getElementById('chatbot-close');
+            const chatbotMessages = document.getElementById('chatbot-messages');
+            const chatbotInput = document.getElementById('chatbot-input-field');
+            const chatbotSend = document.getElementById('chatbot-send');
+
+            // Expanded medical knowledge base
+            const medicalDatabase = {
+                // Infectious Diseases
+                "cold": { category: "Infectious", symptoms: ["runny nose", "sore throat", "cough", "congestion", "sneezing"], medicines: ["Paracetamol", "Decongestants", "Antihistamines"], care: "Rest, fluids, humidifier" },
+                "flu": { category: "Infectious", symptoms: ["fever", "chills", "body aches", "fatigue", "headache"], medicines: ["Oseltamivir (early)", "Paracetamol", "Ibuprofen"], care: "Rest, isolation, fluids" },
+
+                // Neurological
+                "headache": { category: "Neurological", symptoms: ["head pain", "light sensitivity", "nausea"], medicines: ["Paracetamol", "Ibuprofen", "Aspirin"], care: "Rest in dark room, cold compress" },
+                "migraine": { category: "Neurological", symptoms: ["severe headache", "aura", "nausea", "light sensitivity"], medicines: ["Triptans", "NSAIDs", "Anti-nausea"], care: "Quiet dark environment, hydration" },
+
+                // Cardiovascular
+                "hypertension": { category: "Cardiovascular", symptoms: ["often none", "headache", "dizziness"], medicines: ["ACE inhibitors", "Beta blockers", "Diuretics"], care: "Low-salt diet, regular exercise" },
+
+                // Endocrine
+                "diabetes": { category: "Endocrine", symptoms: ["thirst", "frequent urination", "fatigue"], medicines: ["Insulin", "Metformin", "Sulfonylureas"], care: "Monitor blood sugar, healthy diet" },
+
+                // Respiratory
+                "asthma": { category: "Respiratory", symptoms: ["wheezing", "shortness of breath", "chest tightness"], medicines: ["Inhaled corticosteroids", "Bronchodilators"], care: "Avoid triggers, use inhaler" },
+
+                // Gastrointestinal
+                "food poisoning": { category: "Gastrointestinal", symptoms: ["nausea", "vomiting", "diarrhea", "stomach pain"], medicines: ["Oral rehydration", "Anti-diarrheals"], care: "Hydration, bland diet" },
+
+                // Dermatological
+                "eczema": { category: "Dermatological", symptoms: ["itchy skin", "redness", "dry patches"], medicines: ["Topical steroids", "Moisturizers", "Antihistamines"], care: "Moisturize, avoid irritants" },
+
+                // Musculoskeletal
+                "back pain": { category: "Musculoskeletal", symptoms: ["back stiffness", "muscle aches", "limited mobility"], medicines: ["NSAIDs", "Muscle relaxants"], care: "Gentle stretching, heat therapy" },
+
+                // Mental Health
+                "anxiety": { category: "Mental Health", symptoms: ["worry", "restlessness", "racing thoughts"], medicines: ["SSRIs", "Benzodiazepines (short-term)"], care: "Therapy, relaxation techniques" }
+            };
+
+            // Symptom mapping to conditions (more comprehensive)
+            const symptomMapping = {
+                "fever": ["flu", "cold", "infection"],
+                "cough": ["cold", "flu", "asthma"],
+                "headache": ["migraine", "tension headache", "hypertension"],
+                "fatigue": ["anemia", "diabetes", "depression"],
+                "nausea": ["food poisoning", "migraine", "pregnancy"],
+                "rash": ["eczema", "allergic reaction", "infection"],
+                "shortness of breath": ["asthma", "anxiety", "heart condition"],
+                "chest pain": ["heartburn", "angina", "anxiety"],
+                "dizziness": ["low blood pressure", "dehydration", "inner ear problem"],
+                "joint pain": ["arthritis", "injury", "autoimmune disorder"]
+            };
+
+            // Quick reply suggestions
+            const quickReplies = [
+                "I have a fever and cough",
+                "Persistent headache",
+                "Stomach pain and diarrhea",
+                "Skin rash and itching",
+                "Shortness of breath",
+                "Anxiety symptoms",
+                "Back pain treatment"
+            ];
+
+            // Toggle chatbot visibility
+            chatbotToggle.addEventListener('click', function () {
+                chatbotContainer.classList.toggle('active');
+                if (chatbotContainer.classList.contains('active')) {
+                    chatbotInput.focus();
+                }
+            });
+
+            chatbotClose.addEventListener('click', function () {
+                chatbotContainer.classList.remove('active');
+            });
+
+            // Send message function
+            function sendMessage() {
+                const message = chatbotInput.value.trim();
+                if (message === '') return;
+
+                addMessage(message, 'user');
+                chatbotInput.value = '';
+
+                // Show typing indicator
+                const typingIndicator = addTypingIndicator();
+
+                // Process after a short delay (simulate thinking)
+                setTimeout(() => {
+                    removeTypingIndicator(typingIndicator);
+                    processUserMessage(message);
+                }, 1000 + Math.random() * 2000);
+            }
+
+            // Add typing indicator
+            function addTypingIndicator() {
+                const typingDiv = document.createElement('div');
+                typingDiv.classList.add('chatbot-message', 'bot-message');
+
+                const typingSpan = document.createElement('span');
+                typingSpan.classList.add('chatbot-loading');
+
+                typingDiv.appendChild(typingSpan);
+                typingDiv.appendChild(document.createTextNode(' NovaCare Assistant is typing...'));
+
+                chatbotMessages.appendChild(typingDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+                return typingDiv;
+            }
+
+            function removeTypingIndicator(typingElement) {
+                if (typingElement && typingElement.parentNode) {
+                    chatbotMessages.removeChild(typingElement);
+                }
+            }
+
+            // Add message to chat
+            function addMessage(text, sender, isHTML = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('chatbot-message', sender + '-message');
+
+                if (isHTML) {
+                    messageDiv.innerHTML = text;
+                } else {
+                    messageDiv.textContent = text;
+                }
+
+                chatbotMessages.appendChild(messageDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+                return messageDiv;
+            }
+
+            // Process user message with more sophisticated analysis
+            function processUserMessage(message) {
+                const lowerMessage = message.toLowerCase();
+
+                // 1. Try to find direct condition matches
+                let foundConditions = [];
+                for (const condition in medicalDatabase) {
+                    if (lowerMessage.includes(condition)) {
+                        foundConditions.push(condition);
+                    }
+                }
+
+                // 2. If no direct matches, look for symptoms
+                if (foundConditions.length === 0) {
+                    for (const symptom in symptomMapping) {
+                        if (lowerMessage.includes(symptom)) {
+                            const relatedConditions = symptomMapping[symptom];
+                            foundConditions = foundConditions.concat(relatedConditions);
+                        }
+                    }
+
+                    // Remove duplicates
+                    foundConditions = [...new Set(foundConditions)];
+                }
+
+                // 3. Handle the response based on what we found
+                if (foundConditions.length > 0) {
+                    if (foundConditions.length === 1) {
+                        // Single condition found
+                        showConditionInfo(foundConditions[0]);
+                    } else {
+                        // Multiple possible conditions
+                        showConditionOptions(foundConditions, message);
+                    }
+                } else {
+                    // No specific condition identified
+                    showGeneralHealthResponse(message);
+                }
+            }
+
+            // Show information about a specific condition
+            function showConditionInfo(condition) {
+                const conditionInfo = medicalDatabase[condition] || {};
+
+                let response = `<strong>${capitalizeFirstLetter(condition)}</strong>`;
+                response += `<div class="chatbot-symptom-tag">${conditionInfo.category || 'General'}</div>`;
+
+                response += `<p><strong>Common symptoms:</strong><br>`;
+                response += conditionInfo.symptoms ? conditionInfo.symptoms.join(', ') : 'Varies by individual';
+                response += `</p>`;
+
+                response += `<p><strong>Possible treatments:</strong><br>`;
+                response += conditionInfo.medicines ? conditionInfo.medicines.join(', ') : 'Consult a doctor';
+                response += `</p>`;
+
+                response += `<p><strong>Self-care advice:</strong><br>`;
+                response += conditionInfo.care || 'Rest and monitor symptoms';
+                response += `</p>`;
+
+                // Add warning based on condition severity
+                response += `<p class="chatbot-warning">⚠️ `;
+                if (['chest pain', 'shortness of breath', 'severe headache'].some(s => conditionInfo.symptoms && conditionInfo.symptoms.includes(s))) {
+                    response += `Seek emergency care if symptoms are severe`;
+                } else {
+                    response += `Consult a doctor if symptoms persist or worsen`;
+                }
+                response += `</p>`;
+
+                addMessage(response, 'bot', true);
+                addQuickAction(condition);
+                addDisclaimer();
+            }
+
+            // Show options when multiple conditions are possible
+            function showConditionOptions(conditions, userMessage) {
+                let response = `I found several possible conditions related to "${userMessage}":`;
+                response += `<div class="chatbot-condition-list">`;
+
+                conditions.forEach(condition => {
+                    const conditionInfo = medicalDatabase[condition] || {};
+                    response += `<div class="chatbot-condition-item" onclick="chatbotSelectCondition('${condition}')">`;
+                    response += `<strong>${capitalizeFirstLetter(condition)}</strong>`;
+                    if (conditionInfo.symptoms) {
+                        response += `<div>${conditionInfo.symptoms.slice(0, 3).join(', ')}${conditionInfo.symptoms.length > 3 ? '...' : ''}</div>`;
+                    }
+                    response += `</div>`;
+                });
+
+                response += `</div>`;
+                response += `<p>Please select the condition that best matches your symptoms, or describe them in more detail.</p>`;
+
+                addMessage(response, 'bot', true);
+            }
+
+            // Show general health response when no specific condition is identified
+            function showGeneralHealthResponse(message) {
+                let response = `I'm not certain about your specific condition ("${message}"). Could you provide more details about:`;
+                response += `<ul>`;
+                response += `<li>The exact symptoms you're experiencing</li>`;
+                response += `<li>How long you've had them</li>`;
+                response += `<li>Any other relevant health information</li>`;
+                response += `</ul>`;
+                response += `<p>For immediate concerns, please contact our emergency line at <strong>(914) 321-0987</strong>.</p>`;
+
+                addMessage(response, 'bot', true);
+                addQuickReplies();
+            }
+
+            // Add quick replies
+            function addQuickReplies() {
+                const suggestionsDiv = document.createElement('div');
+                suggestionsDiv.style.marginTop = '10px';
+                suggestionsDiv.innerHTML = '<p>Try asking about:</p>';
+
+                quickReplies.forEach(reply => {
+                    const suggestion = document.createElement('span');
+                    suggestion.classList.add('chatbot-suggestion');
+                    suggestion.textContent = reply;
+                    suggestion.addEventListener('click', function () {
+                        addMessage(reply, 'user');
+
+                        // Simulate typing
+                        const typingIndicator = addTypingIndicator();
+
+                        setTimeout(() => {
+                            removeTypingIndicator(typingIndicator);
+                            processUserMessage(reply);
+                        }, 1000);
+                    });
+
+                    suggestionsDiv.appendChild(suggestion);
+                });
+
+                chatbotMessages.appendChild(suggestionsDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+
+            // Add quick action (book appointment or emergency)
+            function addQuickAction(condition) {
+                const actionDiv = document.createElement('div');
+                actionDiv.style.marginTop = '10px';
+                actionDiv.style.display = 'flex';
+                actionDiv.style.gap = '10px';
+
+                const bookAction = document.createElement('button');
+                bookAction.classList.add('chatbot-suggestion');
+                bookAction.style.backgroundColor = '#4f46e5';
+                bookAction.style.color = 'white';
+                bookAction.style.flex = '1';
+                bookAction.textContent = 'Book appointment';
+                bookAction.addEventListener('click', function () {
+                    chatbotContainer.classList.remove('active');
+                    setTimeout(() => {
+                        document.getElementById('appointment').scrollIntoView({ behavior: 'smooth' });
+                    }, 300);
+                });
+
+                const emergencyAction = document.createElement('button');
+                emergencyAction.classList.add('chatbot-suggestion');
+                emergencyAction.style.backgroundColor = '#ef4444';
+                emergencyAction.style.color = 'white';
+                emergencyAction.style.flex = '1';
+                emergencyAction.textContent = 'Emergency help';
+                emergencyAction.addEventListener('click', function () {
+                    addMessage("Calling emergency services is recommended for:", 'bot');
+                    addMessage("• Difficulty breathing\n• Chest pain\n• Severe bleeding\n• Sudden weakness\n• Suicidal thoughts", 'bot');
+                    addMessage("Please call 911 or your local emergency number immediately.", 'bot');
+                });
+
+                actionDiv.appendChild(bookAction);
+
+                // Only show emergency for serious conditions
+                const seriousConditions = ['chest pain', 'shortness of breath', 'severe headache'];
+                const conditionInfo = medicalDatabase[condition] || {};
+                if (conditionInfo.symptoms && conditionInfo.symptoms.some(s => seriousConditions.includes(s))) {
+                    actionDiv.appendChild(emergencyAction);
+                }
+
+                chatbotMessages.appendChild(actionDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+
+            // Add medical disclaimer
+            function addDisclaimer() {
+                const disclaimer = document.createElement('div');
+                disclaimer.classList.add('chatbot-disclaimer');
+                disclaimer.innerHTML = '<strong>Disclaimer:</strong> This information is not medical advice. Always consult a healthcare professional for diagnosis and treatment. In emergencies, call your local emergency number immediately.';
+                chatbotMessages.appendChild(disclaimer);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+
+            // Helper function
+            function capitalizeFirstLetter(string) {
+                return string.charAt(0).toUpperCase() + string.slice(1);
+            }
+
+            // Make this function available globally for condition selection
+            window.chatbotSelectCondition = function (condition) {
+                addMessage(`Tell me more about ${condition}`, 'user');
+
+                // Simulate typing
+                const typingIndicator = addTypingIndicator();
+
+                setTimeout(() => {
+                    removeTypingIndicator(typingIndicator);
+                    showConditionInfo(condition);
+                }, 1000);
+            };
+
+            // Initial bot greeting
+            setTimeout(() => {
+                const greeting = "Hello! I'm NovaCare Health Assistant. I can help with information about:";
+                greeting += "\n• Symptoms and conditions\n• Medication information\n• Self-care advice\n• When to seek help";
+                greeting += "\n\nHow can I assist you today?";
+
+                addMessage(greeting, 'bot');
+                addQuickReplies();
+            }, 500);
+
+            // Event listeners
+            chatbotSend.addEventListener('click', sendMessage);
+            chatbotInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') sendMessage();
+            });
+
+            // Optional: Connect to a medical API for more comprehensive information
+            async function fetchMedicalInfo(condition) {
+                try {
+                    // This is a placeholder - you would replace with a real API call
+                    const response = await fetch(`https://api.novacare.com/conditions/${encodeURIComponent(condition)}`);
+                    if (!response.ok) throw new Error('API request failed');
+                    return await response.json();
+                } catch (error) {
+                    console.error('Failed to fetch medical info:', error);
+                    return null;
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>

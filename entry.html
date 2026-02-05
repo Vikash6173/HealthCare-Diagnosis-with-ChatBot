@@ -1,0 +1,308 @@
+<!-- entry.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Welcome to NovaCare Wellness Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0066cc;
+      --secondary: #00a896;
+      --accent: #ff6b6b;
+      --light: #f8f9fa;
+      --dark: #343a40;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(rgba(176, 204, 203, 0.9), rgba(151, 155, 155, 0.9)),
+        url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .logo {
+      width: 80px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      color: var(--primary);
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .tagline {
+      font-size: 1.5rem;
+      color: var(--secondary);
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      text-align: center;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .feature-title {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+
+    .feature-desc {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: white;
+      padding: 1rem 2.5rem;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+      text-decoration: none;
+      min-width: 200px;
+    }
+
+    .btn:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 168, 150, 0.4);
+    }
+
+    .btn i {
+      margin-right: 10px;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .testimonials {
+      margin: 4rem 0;
+      text-align: center;
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      margin: 1rem;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.05);
+      margin-top: auto;
+    }
+
+    .social-links {
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      color: var(--dark);
+      font-size: 1.5rem;
+      margin: 0 10px;
+      transition: color 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: var(--primary);
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .tagline {
+        font-size: 1.2rem;
+      }
+
+      .btn {
+        width: 100%;
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <img
+        src="https://w1.pngwing.com/pngs/48/266/png-transparent-computer-icon-physician-health-care-medicine-icon-design-pictogram-black-black-and-white.png"
+        alt="NovaCare Logo" class="logo">
+      <h1>Welcome to NovaCare Wellness</h1>
+      <p class="tagline">Your trusted partner in comprehensive healthcare</p>
+
+      <div class="btn-group">
+        <a href="login.html" class="btn">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+        <a href="register.html" class="btn btn-secondary">
+          <i class="fas fa-user-plus"></i> Register
+        </a>
+      </div>
+    </header>
+
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-user-md"></i>
+        </div>
+        <h3 class="feature-title">Expert Care</h3>
+        <p class="feature-desc">Our board-certified physicians provide personalized care using the latest medical
+          advancements.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-heartbeat"></i>
+        </div>
+        <h3 class="feature-title">Preventive Health</h3>
+        <p class="feature-desc">Comprehensive wellness programs designed to keep you healthy and prevent illness.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-clock"></i>
+        </div>
+        <h3 class="feature-title">24/7 Availability</h3>
+        <p class="feature-desc">Virtual consultations available anytime, with emergency services when you need them
+          most.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fa-solid fa-hand-holding-medical"></i>
+        </div>
+        <h3 class="feature-title">Emergency Support</h3>
+        <p class="feature-desc">24/7 emergency care and ambulance coordination for immediate help.</p>
+      </div>
+    </div>
+
+    <div class="testimonials">
+      <div class="testimonial-card">
+        <p class="testimonial-text">"NovaCare transformed my family's health journey. Their preventive approach caught
+          potential issues early, and the doctors truly listen."</p>
+        <p class="testimonial-author">- Sarah Johnson, Patient since 2018</p>
+      </div>
+    </div>
+
+
+  </div>
+
+  <footer>
+    <p>© 2023 NovaCare Wellness Center. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </footer>
+</body>
+
+</html>
